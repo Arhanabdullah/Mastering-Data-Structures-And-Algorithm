@@ -20,6 +20,12 @@ public class PQueue {
         // Insertion and removal of elements take logarithmic time due to the underlying
         // heap structure.
         Queue<Integer> pq = new PriorityQueue<>();
-        pq.add(5);
+        // default priority in integer is ascending order.
+        pq.offer(5);
+        pq.offer(1);
+        pq.offer(3);
+        pq.offer(2);
+        System.out.println(pq);
+        System.out.println(pq.poll()); // 1
     }
 }
