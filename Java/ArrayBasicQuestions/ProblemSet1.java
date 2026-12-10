@@ -60,12 +60,30 @@ public class ProblemSet1 {
 
     }
 
-    public static void main(String[] args) {
+    // Question 4: Find the maximum and minimum element in an array
+    // Time Complexity: O(n)
+    // Space Complexity: O(1)
+    public static void findMaxMin(int[] arr) {
+        int max = arr[0];
+        int min = arr[0];
+        for (int i = 1; i < arr.length; i++) {
+            if (arr[i] > max) {
+                max = arr[i];
+            }
+            if (arr[i] < min) {
+                min = arr[i];
+            }
+        }
+        System.out.println("Maximum element: " + max);
+        System.out.println("Minimum element: " + min);
+    }
+public static void main(String[] args) {
         int[] arr = { 1, 2, 3, 4, 5 };
         // System.out.println("Original Array: " + Arrays.toString(arr));
         // System.out.println("Reversed Array: " + Arrays.toString(reverseArray(arr)));
         // shiftRight(arr);
-        shiftByK(arr, 2);
+        // shiftByK(arr, 2);
+        findMaxMin(arr);
 
     }
 }
