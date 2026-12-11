@@ -77,13 +77,31 @@ public class ProblemSet1 {
         System.out.println("Maximum element: " + max);
         System.out.println("Minimum element: " + min);
     }
+
+    // Question 5: Find the second largest element in an array
+    // Time Complexity: O(n)
+    // Space Complexity: O(1)
+    public static void findSecondLargest(int[] arr) {
+        int largest = Integer.MIN_VALUE;
+        int secondLargest = Integer.MIN_VALUE;
+        for (int i = 0; i < arr.length; i++) {
+            if (arr[i] > largest) {
+                secondLargest = largest;
+                largest = arr[i];
+            } else if (arr[i] > secondLargest && arr[i] != largest) {
+                secondLargest = arr[i];
+            }
+        }
+        System.out.println("Second Largest element: " + secondLargest);
+    }
 public static void main(String[] args) {
         int[] arr = { 1, 2, 3, 4, 5 };
         // System.out.println("Original Array: " + Arrays.toString(arr));
         // System.out.println("Reversed Array: " + Arrays.toString(reverseArray(arr)));
         // shiftRight(arr);
         // shiftByK(arr, 2);
-        findMaxMin(arr);
+        // findMaxMin(arr);
+        findSecondLargest(arr);
 
     }
 }
