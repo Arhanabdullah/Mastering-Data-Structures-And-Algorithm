@@ -94,6 +94,24 @@ public class ProblemSet1 {
         }
         System.out.println("Second Largest element: " + secondLargest);
     }
+
+// Question 6: Find the second smallest element in an array
+    // Time Complexity: O(n)
+    // Space Complexity: O(1)
+    public static void findSecondSmallest(int[] arr) {
+        int smallest = Integer.MAX_VALUE;
+        int secondSmallest = Integer.MAX_VALUE;
+        for (int i = 0; i < arr.length; i++) {
+            if (arr[i] < smallest) {
+                secondSmallest = smallest;
+                smallest = arr[i];
+            } else if (arr[i] < secondSmallest && arr[i] != smallest) {
+                secondSmallest = arr[i];
+            }
+        }
+        System.out.println("Second Smallest element: " + secondSmallest);
+    }
+
 public static void main(String[] args) {
         int[] arr = { 1, 2, 3, 4, 5 };
         // System.out.println("Original Array: " + Arrays.toString(arr));
@@ -101,6 +119,7 @@ public static void main(String[] args) {
         // shiftRight(arr);
         // shiftByK(arr, 2);
         // findMaxMin(arr);
+        findSecondSmallest(arr);
         findSecondLargest(arr);
 
     }
