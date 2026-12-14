@@ -112,7 +112,30 @@ public class ProblemSet1 {
         System.out.println("Second Smallest element: " + secondSmallest);
     }
 
-public static void main(String[] args) {
+
+    // Question 7: find the third largest element in an array
+    // Time Complexity: O(n)
+    // Space Complexity: O(1)
+    public static void findThirdLargest(int[] arr) {
+        int largest = Integer.MIN_VALUE;
+        int secondLargest = Integer.MIN_VALUE;
+        int thirdLargest = Integer.MIN_VALUE;
+        for (int i = 0; i < arr.length; i++) {
+            if (arr[i] > largest) {
+                thirdLargest = secondLargest;
+                secondLargest = largest;
+                largest = arr[i];
+            } else if (arr[i] > secondLargest && arr[i] != largest) {
+                thirdLargest = secondLargest;
+                secondLargest = arr[i];
+            } else if (arr[i] > thirdLargest && arr[i] != secondLargest && arr[i] != largest) {
+                thirdLargest = arr[i];
+            }
+        }
+        System.out.println("Third Largest element: " + thirdLargest);
+    }
+
+    public static void main(String[] args) {
         int[] arr = { 1, 2, 3, 4, 5 };
         // System.out.println("Original Array: " + Arrays.toString(arr));
         // System.out.println("Reversed Array: " + Arrays.toString(reverseArray(arr)));
@@ -121,6 +144,6 @@ public static void main(String[] args) {
         // findMaxMin(arr);
         findSecondSmallest(arr);
         findSecondLargest(arr);
-
+        findThirdLargest(arr);
     }
 }
