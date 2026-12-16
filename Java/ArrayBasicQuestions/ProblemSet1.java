@@ -135,6 +135,28 @@ public class ProblemSet1 {
         System.out.println("Third Largest element: " + thirdLargest);
     }
 
+    // Question 8: Find the third smallest element in an array
+    // Time Complexity: O(n)
+    // Space Complexity: O(1)
+    public static void findThirdSmallest(int[] arr) {
+        int smallest = Integer.MAX_VALUE;
+        int secondSmallest = Integer.MAX_VALUE;
+        int thirdSmallest = Integer.MAX_VALUE;
+        for (int i = 0; i < arr.length; i++) {
+            if (arr[i] < smallest) {
+                thirdSmallest = secondSmallest;
+                secondSmallest = smallest;
+                smallest = arr[i];
+            } else if (arr[i] < secondSmallest && arr[i] != smallest) {
+                thirdSmallest = secondSmallest;
+                secondSmallest = arr[i];
+            } else if (arr[i] < thirdSmallest && arr[i] != secondSmallest && arr[i] != smallest) {
+                thirdSmallest = arr[i];
+            }
+        }
+        System.out.println("Third Smallest element: " + thirdSmallest);
+    }
+
     public static void main(String[] args) {
         int[] arr = { 1, 2, 3, 4, 5 };
         // System.out.println("Original Array: " + Arrays.toString(arr));
@@ -142,8 +164,9 @@ public class ProblemSet1 {
         // shiftRight(arr);
         // shiftByK(arr, 2);
         // findMaxMin(arr);
-        findSecondSmallest(arr);
-        findSecondLargest(arr);
-        findThirdLargest(arr);
+        // findSecondSmallest(arr);
+        // findSecondLargest(arr);
+        // findThirdLargest(arr);
+        findThirdSmallest(arr);
     }
 }
