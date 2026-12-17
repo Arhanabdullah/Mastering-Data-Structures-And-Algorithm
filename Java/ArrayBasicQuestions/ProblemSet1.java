@@ -157,6 +157,14 @@ public class ProblemSet1 {
         System.out.println("Third Smallest element: " + thirdSmallest);
     }
 
+    // Question 9: Find the kth smallest element in an array
+    // Time Complexity: O(n log n)
+    // Space Complexity: O(1)
+    public static void findKthSmallest(int[] arr, int k) {
+        Arrays.sort(arr);
+        System.out.println(k + "th Smallest element: " + arr[k - 1]);
+    }
+
     public static void main(String[] args) {
         int[] arr = { 1, 2, 3, 4, 5 };
         // System.out.println("Original Array: " + Arrays.toString(arr));
@@ -168,5 +176,6 @@ public class ProblemSet1 {
         // findSecondLargest(arr);
         // findThirdLargest(arr);
         findThirdSmallest(arr);
+        findKthSmallest(arr, 3);
     }
 }
