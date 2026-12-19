@@ -1,6 +1,8 @@
 package Java.ArrayBasicQuestions;
 
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 
 public class ProblemSet1 {
 
@@ -171,6 +173,23 @@ public class ProblemSet1 {
     public static void findKthLargest(int[] arr, int k) {
         Arrays.sort(arr);
         System.out.println(k + "th Largest element: " + arr[arr.length - k]);
+    }
+
+    // Question 11: Find the first non-repeating element in an array
+    // Time Complexity: O(n)
+    // Space Complexity: O(n)
+    public static void findFirstNonRepeating(int[] arr) {
+        Map<Integer, Integer> frequencyMap = new HashMap<>();
+        for (int num : arr) {
+            frequencyMap.put(num, frequencyMap.getOrDefault(num, 0) + 1);
+        }
+        for (int num : arr) {
+            if (frequencyMap.get(num) == 1) {
+                System.out.println("First non-repeating element: " + num);
+                return;
+            }
+        }
+        System.out.println("No non-repeating element found.");
     }
 
     public static void main(String[] args) {
