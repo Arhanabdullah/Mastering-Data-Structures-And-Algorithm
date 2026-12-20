@@ -192,6 +192,24 @@ public class ProblemSet1 {
         System.out.println("No non-repeating element found.");
     }
 
+    // Question 12: Find the first repeating element in an array
+    // Time Complexity: O(n)
+    // Space Complexity: O(n)
+    public static void findFirstRepeating(int[] arr) {
+        Map<Integer, Integer> frequencyMap = new HashMap<>();
+        for (int num : arr) {
+            frequencyMap.put(num, frequencyMap.getOrDefault(num, 0) + 1);
+        }
+        for (int num : arr) {
+            if (frequencyMap.get(num) > 1) {
+                System.out.println("First repeating element: " + num);
+                return;
+            }
+        }
+        System.out.println("No repeating element found.");
+    }
+
+
     public static void main(String[] args) {
         int[] arr = { 1, 2, 3, 4, 5 };
         // System.out.println("Original Array: " + Arrays.toString(arr));
@@ -204,5 +222,9 @@ public class ProblemSet1 {
         // findThirdLargest(arr);
         findThirdSmallest(arr);
         findKthSmallest(arr, 3);
+        findKthLargest(arr, 3);
+        int[] arr2 = { 1, 2, 3, 4, 5, 1, 2 };
+        findFirstNonRepeating(arr2);
+        findFirstRepeating(arr2);
     }
 }
