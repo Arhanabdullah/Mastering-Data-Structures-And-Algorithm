@@ -209,6 +209,19 @@ public class ProblemSet1 {
         System.out.println("No repeating element found.");
     }
 
+    // Question 13: Find the missing number in an array of size n containing numbers from 1 to n
+    // Time Complexity: O(n)    
+    // Space Complexity: O(1)
+    public static void findMissingNumber(int[] arr) {
+        int n = arr.length + 1;
+        int expectedSum = n * (n + 1) / 2;
+        int actualSum = 0;
+        for (int num : arr) {
+            actualSum += num;
+        }
+        System.out.println("Missing number: " + (expectedSum - actualSum));
+    }
+
 
     public static void main(String[] args) {
         int[] arr = { 1, 2, 3, 4, 5 };
@@ -226,5 +239,7 @@ public class ProblemSet1 {
         int[] arr2 = { 1, 2, 3, 4, 5, 1, 2 };
         findFirstNonRepeating(arr2);
         findFirstRepeating(arr2);
+        int[] arr3 = { 1, 2, 4, 5 };
+        findMissingNumber(arr3);
     }
 }
