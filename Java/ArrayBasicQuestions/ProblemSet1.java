@@ -222,6 +222,19 @@ public class ProblemSet1 {
         System.out.println("Missing number: " + (expectedSum - actualSum));
     }
 
+    // Question 14: Find the duplicate number in an array of size n containing numbers from 1 to n-1
+    // Time Complexity: O(n)
+    // Space Complexity: O(1)
+    public static void findDuplicateNumber(int[] arr) {
+        int n = arr.length;
+        int expectedSum = (n - 1) * n / 2;
+        int actualSum = 0;
+        for (int num : arr) {
+            actualSum += num;
+        }
+        System.out.println("Duplicate number: " + (actualSum - expectedSum));
+    }
+
 
     public static void main(String[] args) {
         int[] arr = { 1, 2, 3, 4, 5 };
@@ -241,5 +254,7 @@ public class ProblemSet1 {
         findFirstRepeating(arr2);
         int[] arr3 = { 1, 2, 4, 5 };
         findMissingNumber(arr3);
+        int[] arr4 = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10 };
+        findDuplicateNumber(arr4);
     }
 }
