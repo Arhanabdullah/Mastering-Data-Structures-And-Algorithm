@@ -3,6 +3,8 @@ package Java.ArrayBasicQuestions;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.HashSet;
+import java.util.Set;
 
 public class ProblemSet1 {
 
@@ -235,6 +237,20 @@ public class ProblemSet1 {
         System.out.println("Duplicate number: " + (actualSum - expectedSum));
     }
 
+    // Question 15: Find the union of two arrays
+    // Time Complexity: O(n + m)  
+    // Space Complexity: O(n + m)  
+    public static void findUnion(int[] arr1, int[] arr2) {
+        Set<Integer> unionSet = new HashSet<>();
+        for (int num : arr1) {
+            unionSet.add(num);
+        }
+        for (int num : arr2) {
+            unionSet.add(num);
+        }
+        System.out.println("Union of arrays: " + unionSet);
+    }
+
 
     public static void main(String[] args) {
         int[] arr = { 1, 2, 3, 4, 5 };
@@ -256,5 +272,6 @@ public class ProblemSet1 {
         findMissingNumber(arr3);
         int[] arr4 = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10 };
         findDuplicateNumber(arr4);
+        findUnion(arr, arr4);
     }
 }
