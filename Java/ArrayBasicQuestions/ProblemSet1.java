@@ -251,6 +251,23 @@ public class ProblemSet1 {
         System.out.println("Union of arrays: " + unionSet);
     }
 
+    // Question 16: Find the intersection of two arrays
+    // Time Complexity: O(n + m)
+    // Space Complexity: O(n + m)
+    public static void findIntersection(int[] arr1, int[] arr2) {
+        Set<Integer> intersectionSet = new HashSet<>();
+        Set<Integer> arr1Set = new HashSet<>();
+        for (int num : arr1) {
+            arr1Set.add(num);
+        }
+        for (int num : arr2) {
+            if (arr1Set.contains(num)) {
+                intersectionSet.add(num);
+            }
+        }
+        System.out.println("Intersection of arrays: " + intersectionSet);
+    }
+
 
     public static void main(String[] args) {
         int[] arr = { 1, 2, 3, 4, 5 };
@@ -273,5 +290,6 @@ public class ProblemSet1 {
         int[] arr4 = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10 };
         findDuplicateNumber(arr4);
         findUnion(arr, arr4);
+        findIntersection(arr, arr4);
     }
 }
