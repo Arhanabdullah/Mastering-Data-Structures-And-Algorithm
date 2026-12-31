@@ -99,7 +99,7 @@ public class ProblemSet1 {
         System.out.println("Second Largest element: " + secondLargest);
     }
 
-// Question 6: Find the second smallest element in an array
+    // Question 6: Find the second smallest element in an array
     // Time Complexity: O(n)
     // Space Complexity: O(1)
     public static void findSecondSmallest(int[] arr) {
@@ -268,6 +268,25 @@ public class ProblemSet1 {
         System.out.println("Intersection of arrays: " + intersectionSet);
     }
 
+    // Question 17: Find the maximum product subarray
+    // Time Complexity: O(n)
+    // Space Complexity: O(1)
+    public static void findMaxProductSubarray(int[] arr) {
+        int maxProduct = arr[0];
+        int minProduct = arr[0];
+        int result = arr[0];
+        for (int i = 1; i < arr.length; i++) {
+            if (arr[i] < 0) {
+                int temp = maxProduct;
+                maxProduct = minProduct;
+                minProduct = temp;
+            }
+            maxProduct = Math.max(arr[i], maxProduct * arr[i]);
+            minProduct = Math.min(arr[i], minProduct * arr[i]);
+            result = Math.max(result, maxProduct);
+        }
+        System.out.println("Maximum product subarray: " + result);
+    }
 
     public static void main(String[] args) {
         int[] arr = { 1, 2, 3, 4, 5 };
@@ -291,5 +310,6 @@ public class ProblemSet1 {
         findDuplicateNumber(arr4);
         findUnion(arr, arr4);
         findIntersection(arr, arr4);
+        findMaxProductSubarray(arr4);
     }
 }
