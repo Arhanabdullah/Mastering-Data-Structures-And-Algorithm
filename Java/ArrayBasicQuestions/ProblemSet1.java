@@ -288,6 +288,19 @@ public class ProblemSet1 {
         System.out.println("Maximum product subarray: " + result);
     }
 
+    // Question 18: Find the maximum sum subarray (Kadane's Algorithm)
+    // Time Complexity: O(n)
+    // Space Complexity: O(1)
+    public static void findMaxSumSubarray(int[] arr) {
+        int maxSum = arr[0];
+        int currentSum = arr[0];
+        for (int i = 1; i < arr.length; i++) {
+            currentSum = Math.max(arr[i], currentSum + arr[i]);
+            maxSum = Math.max(maxSum, currentSum);
+        }
+        System.out.println("Maximum sum subarray: " + maxSum);
+    }
+
     public static void main(String[] args) {
         int[] arr = { 1, 2, 3, 4, 5 };
         // System.out.println("Original Array: " + Arrays.toString(arr));
@@ -311,5 +324,6 @@ public class ProblemSet1 {
         findUnion(arr, arr4);
         findIntersection(arr, arr4);
         findMaxProductSubarray(arr4);
+        findMaxSumSubarray(arr4);
     }
 }
