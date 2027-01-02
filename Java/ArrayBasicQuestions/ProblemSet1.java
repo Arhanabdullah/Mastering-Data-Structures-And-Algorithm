@@ -301,6 +301,23 @@ public class ProblemSet1 {
         System.out.println("Maximum sum subarray: " + maxSum);
     }
 
+    // Question 19: Find the maximum and minimum element in an array using a single traversal
+    // Time Complexity: O(n)
+    // Space Complexity: O(1)
+    public static void findMaxMinSingleTraversal(int[] arr) {
+        int max = arr[0];
+        int min = arr[0];
+        for (int i = 1; i < arr.length; i++) {
+            if (arr[i] > max) {
+                max = arr[i];
+            } else if (arr[i] < min) {
+                min = arr[i];
+            }
+        }
+        System.out.println("Maximum element: " + max);
+        System.out.println("Minimum element: " + min);
+    }
+
     public static void main(String[] args) {
         int[] arr = { 1, 2, 3, 4, 5 };
         // System.out.println("Original Array: " + Arrays.toString(arr));
@@ -310,6 +327,7 @@ public class ProblemSet1 {
         // findMaxMin(arr);
         // findSecondSmallest(arr);
         // findSecondLargest(arr);
+        findMaxMinSingleTraversal(arr);
         // findThirdLargest(arr);
         findThirdSmallest(arr);
         findKthSmallest(arr, 3);
